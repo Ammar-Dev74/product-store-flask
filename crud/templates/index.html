@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>product store crud</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  </head>
+  <body>
+    <nav class="navbar bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">
+     
+     PRODUCT STORE
+    </a>
+  </div>
+</nav>
+<div class="container mt-2">
+<div class="row">
+<div class="col-md-4">
+  <h1 class="text-center text-success">Add products</h1>
+
+  <!-- for create operation -->
+<div class="card p-2">
+  <form action="/create" method="POST">
+    <div class="form-group">
+      <input type="text" class="form-control" name="productname" placeholder="Enter product name" required>
+    </div>
+        <br>
+        <div class="form-group">
+          <label for="productdescription">Enter product details</label>
+      <textarea type="text" class="form-control mt-2" name="productdescription"  required></textarea>
+        </div>
+        <br>
+        <div class="form-group">
+      <input type="number" class="form-control" name="Rating" placeholder="Enter product rating" required>
+        </div>
+        <br>
+        <div class="form-group">
+      <input type="number" class="form-control" name="Stocks" placeholder="Enter product stocks" required>
+        </div>
+        <br>
+          <div class="form-group">
+      <input type="number" class="form-control" name="Price" placeholder="Enter product price" required>
+        </div>
+        <br>
+        <button type="submit" class="btn btn-success">Add product</button>
+  </form>
+</div>
+</div>
+<!-- create operation ends  -->
+
+<!-- for read operation -->
+<div class="col-md-8">
+    <h1 class="text-center text-success">ALL products</h1>
+    {% include "messages.html" %}
+    <table class="table table-striped-columns">
+  <thead>
+    <tr>
+      <th scope="col">product id</th>
+      <th scope="col">product name</th>
+      <th scope="col">Description</th>
+      <th scope="col">Rating</th>
+      <th scope="col">Stocks</th>
+      <th scope="col">Price</th>
+       <th scope="col">Edit</th>
+        <th scope="col">Delete</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for product in products %}
+    <tr>
+      <th scope="row">{{product.product_id}}</th>
+      <td>{{product.productname}}</td>
+      <td>{{product.productdescription}}</td>
+      <td>{{product.Rating}}</td>
+       <td>{{product.Stocks}}</td>
+        <td>{{product.Price}}</td>
+        <td><a class="btn btn-dark" href="/edit/{{product.product_id}}"></a>Edit</td>
+        <td><a class="btn btn-danger" href="/delete/{{product.product_id}}"></a>Delete</td>
+         {% endfor %}
+    </tr>
+   
+  </tbody>
+</table>
+</div>
+<!-- read operation ends -->
+</div>
+</div>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>
